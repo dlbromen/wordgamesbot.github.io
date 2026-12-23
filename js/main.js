@@ -43,9 +43,8 @@ const MAX_TIME = Number(URLParams.get("time")) || 1000;
 const LIST_LENGTH = Number(URLParams.get("list")) || 10;
 // const SIZE_FACTOR = Number(URLParams.get("size")) || 5;
 const TEST_BOT_SIZE = Number(URLParams.get("bot_test")) || 500;
-const PREVCALC = URLParams.has("prevcalc") || URLParams.has("rangsk") || URLParams.has("starter");
+const PREVCALC = URLParams.has("prevcalc") || URLParams.has("starter");
 const STARTER = URLParams.get("starter") || false;
-const RANGSK = URLParams.has("rangsk");
 const DEBUG = URLParams.has("debug");
 const USE_TREES = (!URLParams.has("no_tree")) || (!(FULL_TREES || SHORT_TREES));
 // const HASH_TEST = URLParams.has("hash_test");
@@ -58,21 +57,21 @@ function setBotMode(type) {
 	bot = new Bot(type);
 	if ((difficulty == "hard") && (!bot.hasHardMode())) difficulty = "ultra";
 	setMaxGuesses();
-	localStorage.setItem("bot_type", type);
+	preferences.setItem("bot_type", type);
 
 	pairings = [];
 }
 
 function setMaxGuesses() {
-	if (!localStorage.getItem("guesses" + bot.type)) {
+	if (!preferences.getItem("guesses" + bot.type)) {
 		if (bot.isFor(DORDLE)) {
-			localStorage.setItem("guesses" + bot.type, 7);
+			preferences.setItem("guesses" + bot.type, 7);
 		} else if (bot.isFor(WOODLE) || bot.isFor(HARDLE)) {
-			localStorage.setItem("guesses" + bot.type, 8);
+			preferences.setItem("guesses" + bot.type, 8);
 		} else if (bot.isFor(XORDLE) || bot.isFor(FIBBLE) || bot.isFor(QUORDLE)) {
-			localStorage.setItem("guesses" + bot.type, 9);
+			preferences.setItem("guesses" + bot.type, 9);
 		} else if (bot.isFor(OCTORDLE)) {
-			localStorage.setItem("guesses" + bot.type, 13);
+			preferences.setItem("guesses" + bot.type, 13);
 		}
 	}
 }
@@ -261,18 +260,6 @@ function setWordbank() {
 			} else {
 				getJSON("./../WordLists/NYT/Trees/Starters/" + STARTER.toUpperCase() + ".json").then(json => Object.keys(json).forEach(settings => Object.assign(best_trees[settings] ??= {}, json[settings])));
 			}
-		} else {
-			if (RANGSK) {
-				getJSON("./../WordLists/NYT/Trees/Starters/list.json").then(json => json.forEach(start => getJSON("./../WordLists/NYT/Trees/Starters/" + start + ".json").then(json => Object.keys(json).forEach(settings => Object.assign(best_trees[settings] ??= {}, json[settings])))));
-				// let date = new Date();
-				// const dist = 1;
-				// date.setDate(date.getDate() - dist);
-				// for (let i = -dist; i <= dist; i++) {
-					// getJSON("./../WordLists/NYT/Trees/Starters/Rangsk/" + date.toJSON().slice(0,10) + ".json").then(start => getJSON("./../WordLists/NYT/Trees/Starters/" + start + ".json").then(json => Object.keys(json).forEach(settings => Object.assign(best_trees[settings] ??= {}, json[settings]))));
-					// date.setDate(date.getDate() + 1);
-				// }
-				// getJSON("./../WordLists/NYT/Trees/Starters/Rangsk/default.json").then(json => json.forEach(start => getJSON("./../WordLists/NYT/Trees/Starters/" + start + ".json").then(json => Object.keys(json).forEach(settings => Object.assign(best_trees[settings] ??= {}, json[settings])))));
-			}
 		}
 	}
 }
@@ -297,6 +284,7 @@ function getBestOf(list) {
 // gets the best guesses for normal and hard mode
 // passes the data to update the list of suggestions and letters in the HTML
 function update() {
+	updateRangsk();
 	// difficulty = getDifficulty();
 	let lists = getPotentialGuessesAndAnswers();
 	let best_guesses = [];
@@ -316,7 +304,7 @@ function update() {
 				guess_stats = getBestTree(old_guess_count, user_guess);
 				guess_stats = guess_stats? [guess_stats]: [];
 			}
-			if (PREVCALC && (old_guess_count > 0) && (!guess_stats || (guess_stats.length == 0))) {
+			if ((PREVCALC || rangsk_mode) && (old_guess_count > 0) && (!guess_stats || (guess_stats.length == 0))) {
 				if (DEBUG) console.log("calculating score for guess " + (old_guess_count+1) + ":" + user_guess);
 				guess_stats = getBestGuesses(old_list, old_guess_count, [user_guess]);
 				if (((difficulty == "easy") && guessable.includes(guess_stats[0].word)) || ((difficulty == "hard") && bot.hasHardMode && old_list.hard_guesses.includes(guess_stats[0].word)) || ((difficulty == "ultra") && old_list.all.includes(guess_stats[0].word))) {

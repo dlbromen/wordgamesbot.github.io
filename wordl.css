@@ -828,6 +828,10 @@ input[type=checkbox] {
 
 /* sliders */
 
+#rangsk-word {
+	min-height: 1.5rem;
+}
+
 .switch-toggle {
 	border-radius: 100vh;
 	display: inline-block;

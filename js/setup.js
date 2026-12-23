@@ -8,19 +8,19 @@ ready(function() {
 	});
 
 	document.getElementById("prefer_luck_checkbox").addEventListener("input", function(e) {
-		localStorage.setItem("prefer_luck", e.target.checked);
+		preferences.setItem("prefer_luck", e.target.checked);
 		prefer_skill = !e.target.checked;
 		update();
 	});
 
 	document.getElementById("word-length").addEventListener("input", function(e) {
-		localStorage.setItem("word_length" + bot.type, e.target.value);
+		preferences.setItem("word_length" + bot.type, e.target.value);
 		resetPage();
 		createPage();
 	});
 
 	document.getElementById("max-guesses").addEventListener("input", function(e) {
-		localStorage.setItem("guesses" + bot.type, e.target.value);
+		preferences.setItem("guesses" + bot.type, e.target.value);
 		setWordbank();
 		update();
 		// resetPage();
@@ -29,7 +29,7 @@ ready(function() {
 
 	for (const answerlist_element of document.getElementsByClassName("answerlist")) {
 		answerlist_element.addEventListener("input", function(e) {
-			localStorage.setItem("answerlist", e.target.id);
+			preferences.setItem("answerlist", e.target.id);
 			setWordbank();
 			update();
 		});
@@ -37,14 +37,14 @@ ready(function() {
 
 	for (const guesslist_element of document.getElementsByClassName("guesslist")) {
 		guesslist_element.addEventListener("input", function(e) {
-			localStorage.setItem("guesslist", e.target.id);
+			preferences.setItem("guesslist", e.target.id);
 			setWordbank();
 			update();
 		});
 	}
 
 	document.getElementById("use_all_acceptable_checkbox").addEventListener("input", function(e) {
-		localStorage.setItem("use_all_acceptable_checkbox", e.target.checked);
+		preferences.setItem("use_all_acceptable_checkbox", e.target.checked);
 		setWordbank();
 		update();
 	});
@@ -214,34 +214,34 @@ function clearGrids() {
 }
 
 function getPreferences() {
-	if (localStorage.getItem("bot_type")) {
-		let bot_type = localStorage.getItem("bot_type");
+	if (preferences.getItem("bot_type")) {
+		let bot_type = preferences.getItem("bot_type");
 		setBotMode(bot_type);
 		document.getElementById("bot-type").value = bot_type;
 	} else {
 		setBotMode(WORDLE);
 	}
 
-	if (localStorage.getItem("prefer_luck")) {
-		prefer_skill = localStorage.getItem("prefer_luck") == "false";
+	if (preferences.getItem("prefer_luck")) {
+		prefer_skill = preferences.getItem("prefer_luck") == "false";
 		document.getElementById("prefer_luck_checkbox").checked = !prefer_skill;
 		// setWordbank();
 	}
 
-	if (localStorage.getItem("answerlist")) {
-		answerlist = localStorage.getItem("answerlist");
+	if (preferences.getItem("answerlist")) {
+		answerlist = preferences.getItem("answerlist");
 		document.getElementById(answerlist).checked = true;
 		// setWordbank();
 	}
 
-	if (localStorage.getItem("guesslist")) {
-		guesslist = localStorage.getItem("guesslist");
+	if (preferences.getItem("guesslist")) {
+		guesslist = preferences.getItem("guesslist");
 		document.getElementById(guesslist).checked = true;
 		// setWordbank();
 	}
-	if (localStorage.getItem("use_all_acceptable_checkbox")) {
-		let use_all_acceptable_checkbox = localStorage.getItem("use_all_acceptable_checkbox");
-		document.getElementById("use_all_acceptable_checkbox").checked = localStorage.getItem("use_all_acceptable_checkbox");
+	if (preferences.getItem("use_all_acceptable_checkbox")) {
+		let use_all_acceptable_checkbox = preferences.getItem("use_all_acceptable_checkbox");
+		document.getElementById("use_all_acceptable_checkbox").checked = (use_all_acceptable_checkbox == "true");
 		// setWordbank();
 	}
 
@@ -249,8 +249,8 @@ function getPreferences() {
 	//	 let dist = localStorage.getItem("warmle_dist");
 	//	 document.getElementsByClassName("warmle-selector")[0].value = dist;
 	// }
-	if (localStorage.getItem("word_length"+ bot.type)) {
-		word_length = localStorage.getItem("word_length"+ bot.type);
+	if (preferences.getItem("word_length"+ bot.type)) {
+		word_length = preferences.getItem("word_length"+ bot.type);
 	}
 	if (URLParams) {
 		if (URLParams.has("ultra")) {
@@ -337,14 +337,14 @@ function updateWarmleSelector() {
 			}
 
 			warmle_selector_div.addEventListener("change", (e) => {
-				localStorage.setItem("warmle_dist", e.target.value);
+				preferences.setItem("warmle_dist", e.target.value);
 				update();
 			});
 
 			warmle_selector_div.append(warmle_selector);
 			warmle_selector_div.innerHTML += " letters away from the correct letter.";
 			document.getElementById("mode-selector").after(warmle_selector_div);
-			document.getElementById("warmle-selector").value = localStorage.getItem("warmle_dist") || 3;
+			document.getElementById("warmle-selector").value = preferences.getItem("warmle_dist") || 3;
 		}
 	} else {
 		warmle_selector_div?.remove();
@@ -406,17 +406,17 @@ function createWordLengthSelector() {
 	}
 
 	if (bot.isFor(THIRDLE)) {
-		localStorage.setItem("word_length" + bot.type, 3);
+		preferences.setItem("word_length" + bot.type, 3);
 		options = `<option value ="3" selected = "selected">3</option>`;
 	}
 
 	if (bot.isFor(SPOTLE)) {
-		localStorage.setItem("word_length" + bot.type, 5);
+		preferences.setItem("word_length" + bot.type, 5);
 		options = `<option value ="5" selected = "selected">5</option>`;
 	}
 
 	select_length.innerHTML = options;
-	let new_word_length = localStorage.getItem("word_length" + bot.type);
+	let new_word_length = preferences.getItem("word_length" + bot.type);
 	if (new_word_length && new_word_length >= SMALLEST_WORD || bot.isFor(THIRDLE)) {
 		select_length.value = new_word_length;
 	}
@@ -434,19 +434,19 @@ function createMaxGuesses(div) {
 	}
 
 	if (bot.isFor(THIRDLE)) {
-		localStorage.setItem("guesses" + bot.type, 3);
+		preferences.setItem("guesses" + bot.type, 3);
 		options = `<option value ="3" selected = "selected">3</option>`;
 	}
 
 	if (bot.isFor(SPOTLE)) {
-		localStorage.setItem("guesses" + bot.type, 6);
+		preferences.setItem("guesses" + bot.type, 6);
 		options = `<option value ="6" selected = "selected">6</option>`;
 	}
 
 	max_input.innerHTML = options;
 
-	if (localStorage.getItem("guesses" + bot.type)) {
-		max_input.value = localStorage.getItem("guesses" + bot.type);
+	if (preferences.getItem("guesses" + bot.type)) {
+		max_input.value = preferences.getItem("guesses" + bot.type);
 	}
 }
 
@@ -622,7 +622,7 @@ function createAnswerSuggestions() {
 		createMaxGuesses(suggestions);
 	} else {
 		let max = document.getElementById("max-guesses");
-		localStorage.setItem("guesses" + bot.type, "infinity");
+		preferences.setItem("guesses" + bot.type, "infinity");
 		max.innerHTML = `<option value ="infinity" selected = "selected"> &#8734 </option>`;
 	}
 
