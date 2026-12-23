@@ -1,0 +1,26 @@
+#calculation-status {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.75rem;
+	padding: 1rem;
+}
+
+#calculation-status[hidden] {
+	display: none;
+}
+
+#calculation-status.busy::before {
+	content: "";
+	flex: none;
+	width: 1.5rem;
+	height: 1.5rem;
+	border: 0.2rem solid rgb(120 120 120 / 40%);
+	border-top-color: var(--correct-color);
+	border-radius: 50%;
+	animation: calculation-spin 0.9s linear infinite;
+}
+
+@keyframes calculation-spin {
+	to { transform: rotate(360deg); }
+}
