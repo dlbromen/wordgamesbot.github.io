@@ -6,20 +6,25 @@ const tree_requests = {};
 let shown = null;
 let refresh_timer;
 
-// settings names the tree in the file. leave it out for starter files, which hold {settings: tree}
-function loadTree(path, settings) {
+// getJSON() in main.js uses this. a file that failed to load is requested again next time
+function loadJSON(path) {
 	return tree_requests[path] ??= fetch(path)
-		.then(response => response.ok? response.json(): {}) // most settings have no tree, so a 404 is expected
+		.then(response => response.json())
 		.then(json => {
-			const trees = settings? {[settings]: json}: json;
-			for (const name in trees) {
-				Object.assign(best_trees[name] ??= {}, trees[name]);
-				for (const position in seconds) delete seconds[position][name];
-			}
+			// runs after the caller has added the tree to best_trees
 			clearTimeout(refresh_timer);
-			refresh_timer = setTimeout(refreshShownPosition, 100);
+			refresh_timer = setTimeout(useNewTrees, 100);
+			return json;
 		})
-		.catch(() => { delete tree_requests[path]; }); // connection problem, try again next time
+		.catch(error => {
+			delete tree_requests[path];
+			throw error;
+		});
+}
+
+function useNewTrees() {
+	seconds = {};
+	refreshShownPosition();
 }
 
 function currentPosition() {
@@ -32,7 +37,7 @@ function currentTreeResult() {
 	return JSON.stringify([getFullBestTree(), getBestTree(), getBestTree(last_guess, getWord(last_guess))]);
 }
 
-// called at the end of update()
+// called by update() before it calculates anything
 function rememberShownPosition() {
 	const has_trees = bot.isFor(WORDLE) && (guessesMadeSoFar() > 0);
 	shown = has_trees? {position: currentPosition(), result: currentTreeResult()}: null;

@@ -51,7 +51,7 @@ const USE_TREES = (!URLParams.has("no_tree")) || (!(FULL_TREES || SHORT_TREES));
 // const HASH_TEST = URLParams.has("hash_test");
 
 async function getJSON(path) {
-	return await fetch(path).then((response)=>response.json()).then((responseJson)=>{return responseJson});
+	return await loadJSON(path);
 }
 
 function setBotMode(type) {
@@ -252,18 +252,18 @@ function setWordbank() {
 		if (!FULL_TREES) {
 			for (const diff of (new Set([difficulty, ...(bot.hasHardMode? ["easy", "hard", "ultra"]: ["easy", "ultra"])]))) {
 				const settings = getSettingsHash(diff, WORDLE);
-				loadTree("./../WordLists/NYT/Trees/" + settings + ".json", settings);
+				getJSON("./../WordLists/NYT/Trees/" + settings + ".json").then(json => Object.assign(best_trees[settings] ??= {}, json));
 			}
 		}
 		if (STARTER) {
 			if (STARTER == "a") {
-				getJSON("./../WordLists/NYT/Trees/Starters/list.json").then(json => json.forEach(start => loadTree("./../WordLists/NYT/Trees/Starters/" + start + ".json")));
+				getJSON("./../WordLists/NYT/Trees/Starters/list.json").then(json => json.forEach(start => getJSON("./../WordLists/NYT/Trees/Starters/" + start + ".json").then(json => Object.keys(json).forEach(settings => Object.assign(best_trees[settings] ??= {}, json[settings])))));
 			} else {
-				loadTree("./../WordLists/NYT/Trees/Starters/" + STARTER.toUpperCase() + ".json");
+				getJSON("./../WordLists/NYT/Trees/Starters/" + STARTER.toUpperCase() + ".json").then(json => Object.keys(json).forEach(settings => Object.assign(best_trees[settings] ??= {}, json[settings])));
 			}
 		} else {
 			if (RANGSK) {
-				getJSON("./../WordLists/NYT/Trees/Starters/list.json").then(json => json.forEach(start => loadTree("./../WordLists/NYT/Trees/Starters/" + start + ".json")));
+				getJSON("./../WordLists/NYT/Trees/Starters/list.json").then(json => json.forEach(start => getJSON("./../WordLists/NYT/Trees/Starters/" + start + ".json").then(json => Object.keys(json).forEach(settings => Object.assign(best_trees[settings] ??= {}, json[settings])))));
 				// let date = new Date();
 				// const dist = 1;
 				// date.setDate(date.getDate() - dist);
@@ -301,6 +301,7 @@ function update() {
 	let lists = getPotentialGuessesAndAnswers();
 	let best_guesses = [];
 	addendum = "";
+	rememberShownPosition();
 
 	let old_guess_count = guessesMadeSoFar() - 1;
 	if (old_guess_count >= 0) {
@@ -353,7 +354,6 @@ function update() {
 	}
 
 	updateLists(lists, best_guesses);
-	rememberShownPosition();
 }
 
 function removeUsedGuesses(list, guess_count = guessesMadeSoFar()) {
