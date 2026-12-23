@@ -50,7 +50,9 @@
 			if (is_ready) return originalGetBestGuesses(lists, guess_count);
 		}
 
-		const key = [makeGuessHash(guess_count), getSettingsHash(), initial_guesses?? ""].join("|");
+		// a solve tree can finish loading during a calculation, and the result depends on it
+		const best_tree = JSON.stringify(getBestTree(guess_count));
+		const key = [makeGuessHash(guess_count), getSettingsHash(), initial_guesses?? "", best_tree].join("|");
 		if (!results.has(key)) throw new CalculationNeeded(key, lists, guess_count, initial_guesses);
 
 		const best_guesses = results.get(key);
