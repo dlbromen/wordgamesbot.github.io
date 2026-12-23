@@ -36,6 +36,7 @@
 	<script type = "text/javascript" src = "js/bot.js"></script>
 	<script type = "text/javascript" src = "custom/calculation.js"></script>
 	<script type = "text/javascript" src = "js/rangsk.js"></script>
+	<script type = "text/javascript" src = "js/starting-word.js"></script>
 	<title>WordleBot</title>
 </head>
 <body>
@@ -97,6 +98,15 @@
 				</select>
 				mode.
 			</p>
+
+			<h3 class="mini-header">Choose Your Starting Word</h3>
+			<p class="description">I'll offer it when the board is empty, and one click plays it. Leave this empty for no starting word. Rangsk mode uses its own word instead.</p>
+			<p>
+				Start with 
+				<input type="text" id="starting-word-setting" aria-label="Starting word" aria-describedby="starting-word-message">
+				in <span id="starting-word-length">5</span>-letter games.
+			</p>
+			<p class="description" id="starting-word-message" role="status"></p>
 
 			<h3 class="mini-header">Choose Your Answers</h3>
 			<p class="description">Tell me what words you'd like to be considered as potential answers.</p>
@@ -209,6 +219,7 @@
 					<label for="rangsk-on">Rangsk</label>
 				</div>
 				<div id="rangsk-word" style="display: none"></div>
+				<div id="starting-word" style="display: none"></div>
 			</div>
 			<div id="mode-selector">
 				<div class="hard label" id="mode-selector-label">Show me the best guesses for </div>
