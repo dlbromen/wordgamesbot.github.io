@@ -22,6 +22,11 @@ The 'My settings / Rangsk' switch above the difficulty follows [Rangsk](https://
 
 The words and solve paths are read from the [original repository](https://github.com/WordGamesBot/wordgamesbot.github.io), so a fork gets each new word without syncing. The copy in `WordLists/NYT/Trees/Starters` is used when that fails.
 
+# Starting word
+You can save the word you like to start with under 'Choose Your Starting Word' in the settings. The bot offers it when the board is empty, and one click plays it. It isn't used in Rangsk mode. Each word length has its own starting word.
+
+Any word the game accepts will work. For words with a file in `WordLists/NYT/Trees/Starters` the bot also loads the solve paths, but most of those only apply to 'Filtered NYT WordleBot Answers' and 'NYT WordleBot Guesses' in hard or ultra mode. Otherwise the bot calculates its suggestions as usual.
+
 # Algorithm
 The bot starts by looking at all possible guesses at any given stage. It compares those possible guesses to all words that it thinks could be the answer, and groups them into buckets based on the colors you would see, for that specific guess and that specific answer. For example:
 

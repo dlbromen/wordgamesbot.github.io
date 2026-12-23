@@ -286,6 +286,7 @@ function getBestOf(list) {
 // passes the data to update the list of suggestions and letters in the HTML
 function update() {
 	updateRangsk();
+	updateStartingWord();
 	// difficulty = getDifficulty();
 	let lists = getPotentialGuessesAndAnswers();
 	let best_guesses = [];
@@ -912,6 +913,7 @@ function makeTables(val, c) {
 	}
 
 	document.getElementById("word-entered").value = "";
+	showStartingWord();
 }
 
 function createRow(word, mode) {

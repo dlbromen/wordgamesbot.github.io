@@ -249,6 +249,16 @@ button:hover, .tile:hover, .increment:hover {
 	font-weight: bold;
 }
 
+#starting-word-setting {
+	width: 9rem;
+	text-align: center;
+	text-transform: uppercase;
+}
+
+#starting-word-setting::placeholder {
+	text-transform: none;
+}
+
 #word-entered::placeholder {
 	color: var(--text-color);
 	font-weight: normal;
@@ -828,7 +838,8 @@ input[type=checkbox] {
 
 /* sliders */
 
-#rangsk-word {
+#rangsk-word,
+#starting-word {
 	min-height: 1.5rem;
 }
 
