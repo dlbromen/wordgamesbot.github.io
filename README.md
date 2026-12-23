@@ -17,6 +17,11 @@ You have multiple choices for which wordbanks the wordlebot will consider as pot
 - 'All possible answers', includes all possible answers from Wordle Unlimited (no longer active).
 - 'Old bot guesses', includes all possible guesses from [original bot](https://github.com/ybenhayun/wordlebot).
 
+# Rangsk mode
+The 'My settings / Rangsk' switch above the difficulty follows [Rangsk](https://linktr.ee/rangsk), who starts with a different word every day. In this mode the bot shows the word for today and loads the solve paths that are published for it (and for any other first guess that has them). It starts with 'Filtered NYT WordleBot Answers' and 'NYT WordleBot Guesses', the lists those paths are calculated for. Settings changed in this mode are saved separately from your own. Adding `?rangsk` to the address opens the site in this mode for that visit.
+
+The words and solve paths are read from the [original repository](https://github.com/WordGamesBot/wordgamesbot.github.io), so a fork gets each new word without syncing. The copy in `WordLists/NYT/Trees/Starters` is used when that fails.
+
 # Algorithm
 The bot starts by looking at all possible guesses at any given stage. It compares those possible guesses to all words that it thinks could be the answer, and groups them into buckets based on the colors you would see, for that specific guess and that specific answer. For example:
 
