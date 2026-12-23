@@ -52,7 +52,7 @@ const USE_TREES = (!URLParams.has("no_tree")) || (!(FULL_TREES || SHORT_TREES));
 // const HASH_TEST = URLParams.has("hash_test");
 
 async function getJSON(path) {
-	return await fetch(path).then((response)=>response.json()).then((responseJson)=>{return responseJson});
+	return await loadJSON(path);
 }
 
 function setBotMode(type) {
@@ -302,6 +302,7 @@ function update() {
 	let lists = getPotentialGuessesAndAnswers();
 	let best_guesses = [];
 	addendum = "";
+	rememberShownPosition();
 
 	let old_guess_count = guessesMadeSoFar() - 1;
 	if (old_guess_count >= 0) {

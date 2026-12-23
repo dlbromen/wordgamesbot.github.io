@@ -3,6 +3,7 @@ ready(function() {
 
 	document.getElementById("bot-type").addEventListener("input", function(e) {
 		setBotMode(e.target.value);
+		applyDifficulty(chosen_difficulty);
 		resetPage();
 		createPage();
 	});
@@ -116,7 +117,7 @@ ready(function() {
 	document.addEventListener("click", (e) => {
 		switch (e.target.classList[0]) {
 			case "mode-switcher": {
-				setDifficulty(e.target.id);
+				applyDifficulty(e.target.id);
 				update();
 				break;
 			}
@@ -253,19 +254,7 @@ function getPreferences() {
 		word_length = localStorage.getItem("word_length"+ bot.type);
 	}
 	if (URLParams) {
-		if (URLParams.has("ultra")) {
-			document.getElementById("ultra").checked = true;
-			difficulty = "ultra";
-		} else if (URLParams.has("hard")) {
-			let hard_mode = getHardMode();
-			hard_mode.checked = true;
-			difficulty = hard_mode.id;
-		} else if (URLParams.has("easy")) {
-			document.getElementById("easy").checked = true;
-			difficulty = "easy";
-		} else {
-			document.getElementById(difficulty).checked = true;
-		}
+		applyDifficulty(["ultra", "hard", "easy"].find(name => URLParams.has(name))?? getDefaultDifficulty());
 		URLParams = false;
 	}
 }
