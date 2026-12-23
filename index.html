@@ -9,6 +9,7 @@
 	<!-- <link href="https://css.gg/bot.css" rel="stylesheet"> -->
 	<link href="https://unpkg.com/css.gg@2.0.0/icons/css/bot.css" rel="stylesheet">
 	<link rel = "stylesheet" type = "text/css" href = "wordl.css">
+	<link rel = "stylesheet" type = "text/css" href = "custom/calculation.css">
 
 	<!-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script> -->
 	<!-- <script src="https://code.jquery.com/jquery-1.10.2.js"></script> -->
@@ -26,10 +27,15 @@
 	<!-- <script type = "text/javascript" src = "WordLists/NYT/TreesFull.js"></script> -->
 
 	<script type = "text/javascript" src = "js/general.js"></script>
+	<script type = "text/javascript" src = "js/trees.js"></script>
+	<script type = "text/javascript" src = "js/default-difficulty.js"></script>
+	<script type = "text/javascript" src = "js/new-day.js"></script>
 	<script type = "text/javascript" src = "js/setup.js"></script>
 	<script type = "text/javascript" src = "js/class.js"></script>
 	<script type = "text/javascript" src = "js/main.js"></script>
 	<script type = "text/javascript" src = "js/bot.js"></script>
+	<script type = "text/javascript" src = "custom/calculation.js"></script>
+	<script type = "text/javascript" src = "js/rangsk.js"></script>
 	<title>WordleBot</title>
 </head>
 <body>
@@ -78,6 +84,18 @@
 			</p>
 			<p>for a maximum of <select name="max-guesses" id="max-guesses"></select>
 				guesses.
+			</p>
+
+			<h3 class="mini-header">Choose Your Difficulty</h3>
+			<p class="description">I'll start in this mode on every visit. You can still switch modes on the main page.</p>
+			<p>
+				Always start in 
+				<select name="default-difficulty" id="default-difficulty">
+					<option value="easy">Easy</option>
+					<option value="hard">Hard</option>
+					<option value="ultra">Ultra</option>
+				</select>
+				mode.
 			</p>
 
 			<h3 class="mini-header">Choose Your Answers</h3>
@@ -182,6 +200,16 @@
 		<div id="suggestions">
 			<h2 class="possibilities total"></h2>
 			<h3 class="possibilities separated"></h3>
+			<div id="rangsk-selector">
+				<div class="switch-toggle">
+					<input id="rangsk-off" class="rangsk-switcher" name="rangsk-switcher" type="radio" checked="checked"/>
+					<label for="rangsk-off">My settings</label>
+
+					<input id="rangsk-on" class="rangsk-switcher" name="rangsk-switcher" type="radio"/>
+					<label for="rangsk-on">Rangsk</label>
+				</div>
+				<div id="rangsk-word" style="display: none"></div>
+			</div>
 			<div id="mode-selector">
 				<div class="hard label" id="mode-selector-label">Show me the best guesses for </div>
 				<div class="switch-toggle" id="mode-switcher">
