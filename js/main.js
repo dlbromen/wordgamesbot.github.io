@@ -39,7 +39,8 @@ let URLParams = new URLSearchParams(Array.from(new URLSearchParams(window.locati
 const CHECK_SIZE = Number(URLParams.get("check")) || 50;
 const MAX_CALCULATION_SIZE = Math.max(1000, CHECK_SIZE);
 const MAXIMUM = Math.max(100000, CHECK_SIZE);
-const MAX_TIME = Number(URLParams.get("time")) || 1000;
+let MAX_TIME = Number(URLParams.get("time")) || 1000;
+let MIN_TIME = 1000; // once this has passed, CHECK_SIZE words with a winner among them is enough
 const LIST_LENGTH = Number(URLParams.get("list")) || 10;
 // const SIZE_FACTOR = Number(URLParams.get("size")) || 5;
 const TEST_BOT_SIZE = Number(URLParams.get("bot_test")) || 500;
@@ -1477,7 +1478,7 @@ function calculateGuessList(answers, guesses, best_words, guess_count = guessesM
 			can_finish++;
 		}
 		let run_time = performance.now()-start_time;
-		if ((run_time > MAX_TIME) || ((run_time > 1000) && (can_finish > 0) && (i >= CHECK_SIZE))) {
+		if ((run_time > MAX_TIME) || ((run_time > MIN_TIME) && (can_finish > 0) && (i >= CHECK_SIZE))) {
 			if (!DEBUG) console.log("only calculated " + (i+1) + " words in " + run_time + "ms, " + can_finish + " were successful");
 			best_words = best_words.slice(0, i+1);
 			break;
